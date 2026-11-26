@@ -5,7 +5,7 @@
 **Author:** Anh Chu  
 **Date:** June 2026  
 **Supervisor:** Britt van Veggel  
-**Research context:** Analytics for a Better World Institute
+**Research organization:** Analytics for a Better World Institute
 
 ## Overview
 
@@ -17,7 +17,7 @@ The proposed approach is evaluated through a case study of emergency shelter loc
 
 ## Research Question
 
-How does combining MIP with a greedy approach to generate trade-off curves for a p-median facility location problem compare to conventional methods in terms of computation time and solution quality?
+"How does combining MIP with a greedy approach to generate a trade-off curve for a p-median facility location problem perform compared to conventional methods in terms of computation time and solution quality?"
 
 ## Methodology
 
@@ -26,13 +26,13 @@ Two optimization approaches were implemented and compared:
 **1. Hybrid MIP-Greedy Approach**
 - Solve an initial MIP to determine a feasible shelter configuration.
 - Apply a greedy addition heuristic to order the selected facilities.
-- Generate a sequence of facility configurations without repeatedly solving the full MIP.
+- Generate a sequence of facility configurations without repeatedly solving the full MIP, and obtaining a trade-off curve between solution quality and computation time as a result.
 
 **2. Regular MIP Benchmark**
 - Solve a conventional p-median MIP separately for each number of facilities.
-- Generate benchmark trade-off curves for solution quality and computation time.
+- Generate a benchmark trade-off curve for solution quality and computation time.
 
-Both approaches were evaluated on the same geographical case study and input data.
+Both approaches were evaluated on the same geographical case study and population data.
 
 ## Technologies
 
@@ -48,13 +48,13 @@ Both approaches were evaluated on the same geographical case study and input dat
 
 | Metric | Result |
 |---|---|
-| Hybrid total computation time | 672.22 seconds |
-| Regular MIP total computation time | 883.00 seconds |
+| Hybrid-greedy total computation time for full curve generation | 672.22 seconds |
+| Regular MIP total computation time for full curve generation | 883.00 seconds |
 | Computation time reduction | 23.97% |
 | Mean relative deviation | 2.97% |
 | Maximum relative deviation | 6.81% |
 
-The hybrid approach generated the complete trade-off curve with lower total computation time while maintaining relatively close agreement with the benchmark.
+The hybrid-greedy approach generated the complete trade-off curve with lower total computation time while approximating the results of the benchmark relatively closely.
 
 Its computational advantage was most apparent when generating a large number of facility configurations.
 
@@ -62,22 +62,22 @@ Its computational advantage was most apparent when generating a large number of 
 
 ### Study Area and Candidate Locations
 
-![Study Area](figures/study_area.png)
+![Study Area](figures/kmeans_shelters_map.png)
 
 ### Solution Quality Comparison
 
-![Solution Quality](figures/solution_quality.png)
+![Solution Quality](figures/trade_off_curves.png)
 
 ### Computation Time Comparison
 
-![Computation Time](figures/runtime_comparison.png)
+![Computation Time](figures/cumulative_runtimes.png)
 
 ## Repository Contents
 
-- `notebooks/` — Colab notebook containing the Python implementation.
+- `notebooks/` — Python notebook containing the thesis' methodology implementation in code.
 - `thesis/` — Full written Bachelor's thesis.
 - `figures/` — Selected research visualizations.
-- `requirements.txt` — Python dependencies, if included.
+- `requirements.txt` — Python dependencies.
 
 ## Reproducibility
 
@@ -85,7 +85,9 @@ The implementation was developed in Google Colab using Python and Gurobi.
 
 Reproducing the experiments requires the relevant Python dependencies, input datasets, and a suitable Gurobi license.
 
-The notebook may require adjustments to file paths and environment configuration before execution outside the original Colab environment.
+The notebook may require adjustments to file paths, environment configuration, and the source code itself before execution outside the original Colab environment.
+
+Very small deviations in runtime and optimization result may occur over the course of multiple executions, but the overall findings are consistent. 
 
 ## Limitations
 
@@ -97,8 +99,8 @@ The results should therefore be interpreted as an evaluation of the proposed opt
 
 The complete research methodology, results, discussion, and references are available in:
 
-[Read the Bachelor's Thesis](thesis/Anh_Chu_BSc_Thesis.pdf)
+[Read the Bachelor's Thesis](thesis/Chu_Anh_14957914_BSc_BAN.pdf)
 
 ## Acknowledgments
 
-This thesis was completed at the University of Amsterdam under the supervision of Britt van Veggel, within the research context of the Analytics for a Better World Institute.
+This thesis was completed at the University of Amsterdam under the supervision of Britt van Veggel, based on a research topic provided by the Analytics for a Better World Institute.
