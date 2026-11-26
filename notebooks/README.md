@@ -1,1 +1,2 @@
 Implementation of the thesis methodology and derivation of statistics, plots, optimization outputs in Python code. This Python notebook was originally created and edited in Google Colab. Likewise, for the best viewing experience, please consider using Google Colab as well. 
+Click this link to quickly open the Python notebook in Google Colab: https://colab.research.google.com/drive/1m9Cy-t5X8X-CTKR2uXz921B7nDpxDKCh?usp=sharing
