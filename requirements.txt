@@ -1,1 +1,11 @@
-
+gurobipy
+geopandas
+matplotlib
+numpy
+pandas
+rasterio
+requests
+seaborn
+scikit-learn
+shapely
+geopy
